@@ -31,7 +31,7 @@ def get_weather(station):
               "missing": "empty", "trace": "0.0001", "report_type": [3, 4]}
     for attempt in range(5):
         r =requests.get(URL, params=params, timeout=300)
-        if "Too much requests" in r.text[:200]:
+        if "Too many requests" in r.text[:200]:
             time.sleep(30)
             continue
         return pd.read_csv(io.StringIO(r.text), low_memory=False)
@@ -54,7 +54,7 @@ def one_row_per_hour(raw):
     hourly["lon"]=raw["lon"].iloc[0]
     return hourly
 
-airports set()                                              #all airports in our flights
+airports=set()                                              #all airports in our flights
 for f in glob.glob("data/parquet/flights_*.parquet"):
     df=pd.read_parquet(f, columns=["Origin", "Dest"])
     airports =airports | set(df["Origin"]) | set(df["Dest"])
