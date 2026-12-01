@@ -1,23 +1,18 @@
-# Clean the flights, add a few columns, add the weather, and save a random sample.
-#
-# - removes duplicate flights and cancelled / diverted flights (no arrival time, so no delay)
+# clean the flights, add a few columns, add the weather, and save a random sample of about 310k flights instead of all the 20M
+# - removes: duplicate and cancelled flights (no arrival time => no delay)
 # - adds: previous flight of the same plane late or not, recent delays at the two airports,
 #   how busy the airport is, and the weather 1 hour before departure
-#   (these need all the flights, so we compute them before taking the sample)
-# - keeps 8,000 random flights per month for 2023-2024 and 10,000 per month for 2025
+# - keeps 8k random flights/month for 2023-2024 and 10k/month for 2025
 #
 # Output: sample/flights_sample.parquet (312,000 flights)
-#
-# Usage:
-#   python src/prepare.py
+
 import glob
 import os
-
 import numpy as np
 import pandas as pd
 from timezonefinder import TimezoneFinder
 
-COLUMNS = ['FlightDate', 'Year', 'Month', 'DayOfWeek', 'Reporting_Airline', 'Tail_Number',
+COLUMNS=['FlightDate', 'Year', 'Month', 'DayOfWeek', 'Reporting_Airline', 'Tail_Number',
            'Origin', 'Dest', 'CRSDepTime', 'CRSArrTime', 'CRSElapsedTime', 'Distance',
            'DepDel15', 'ArrDel15', 'Cancelled', 'Diverted']
 
