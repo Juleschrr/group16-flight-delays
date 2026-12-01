@@ -78,7 +78,7 @@ def add_weather(flights):
     w=weather[['airport', 'hour', 'thunder', 'snow', 'visibility_mi', 'wind_kt']].copy()
     w['hour'] =w['hour'].astype('datetime64[ns]')
     for side in ['Origin', 'Dest']:
-        p side.lower()+ '_'
+        p =side.lower()+ '_'
         flights =flights.merge(w.rename(columns={'airport': side, 'hour': 'weather_hour', 'thunder': p + 'thunder',
                                                   'snow': p + 'snow', 'visibility_mi': p + 'visibility', 'wind_kt': p + 'wind'}),
                                 on=[side, 'weather_hour'], how='left')
