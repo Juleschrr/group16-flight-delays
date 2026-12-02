@@ -1,4 +1,4 @@
-# Group 16 – US flight delays
+# Group 16 – JetBlue flight delays
 
 IEOR E4523 Data Analytics & Machine Learning
 
