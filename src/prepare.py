@@ -1,10 +1,11 @@
-# clean the flights, add a few columns, add the weather, and save a random sample of about 310k flights instead of all the 20M
+# clean the flights, add a few columns, add the weather, and keep only JetBlue flights
 # - removes: duplicate and cancelled flights (no arrival time => no delay)
 # - adds: previous flight of the same plane late or not, recent delays at the two airports,
 #   how busy the airport is, and the weather 1 hour before departure
-# - keeps 8k random flights/month for 2023-2024 and 10k/month for 2025
+#   (computed with all airlines, since a busy airport slows everyone, not just JetBlue)
+# - keeps only JetBlue (B6) flights (730k)
 #
-# Output: sample/flights_sample.parquet (312,000 flights)
+# Output: clean_data/jetblue_flights.parquet
 
 import glob
 import os
@@ -90,24 +91,24 @@ def add_weather(flights):
 
 
 def main():
-    samples=[]
+    jetblue=[]
     for path in sorted(glob.glob('data/parquet/flights_202[345]_*.parquet')):
         month=prepare_month(path)
-        n =10000 if month['Year'].iloc[0] ==2025 else 8000
-        samples.append(month.sample(n, random_state=42))
+        month=month[month['Reporting_Airline']=='B6']  #B6 =JetBlue
+        jetblue.append(month)
         print(os.path.basename(path), len(month), 'flights')
-    flights=pd.concat(samples, ignore_index=True)
+    flights=pd.concat(jetblue, ignore_index=True)
     flights=add_weather(flights)
 
-    keep =['Year', 'Month', 'DayOfWeek', 'Reporting_Airline', 'Origin', 'Dest', 'dep_hour', 'Distance',
+    keep =['Year', 'Month', 'DayOfWeek', 'Origin', 'Dest', 'dep_hour', 'Distance',
            'leg_of_day', 'origin_traffic', 'prev_flight_late', 'origin_recent_late', 'dest_recent_late',
            'origin_thunder', 'origin_snow', 'origin_visibility', 'origin_wind',
            'dest_thunder', 'dest_snow', 'dest_visibility', 'dest_wind', 'ArrDel15']
     flights = flights[keep]
     flights['ArrDel15'] = flights['ArrDel15'].astype(int)
 
-    os.makedirs('sample', exist_ok=True)
-    flights.to_parquet('sample/flights_sample.parquet', index=False)
+    os.makedirs('clean_data', exist_ok=True)
+    flights.to_parquet('clean_data/jetblue_flights.parquet', index=False)
     print('saved', flights.shape)
 
 if __name__ == '__main__':
