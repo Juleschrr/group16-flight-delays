@@ -1,0 +1,4 @@
+Group,Scheduled flights,Completed labeled flights,Arrival delay 15+ (%),Arrival delay 60+ (%),Mean arrival delay (min),Departure delay 15+ (%),Cancelled (%),Diverted (%)
+JetBlue,746512,730284,27.79,11.98,13.64,27.7,1.78,0.39
+Legacy,8205502,8082319,21.14,7.87,8.11,20.58,1.23,0.27
+Low-cost,5916781,5838513,22.7,7.1,7.63,24.74,1.11,0.21

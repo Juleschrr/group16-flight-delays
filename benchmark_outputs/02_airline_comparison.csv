@@ -1,0 +1,9 @@
+Group,Reporting_Airline,Scheduled flights,Completed labeled flights,Arrival delay 15+ (%),Arrival delay 60+ (%),Mean arrival delay (min),Departure delay 15+ (%),Cancelled (%),Diverted (%),Airline
+Low-cost,F9,584160,571125,29.28,11.89,16.0,28.56,2.06,0.17,Frontier
+JetBlue,B6,746512,730284,27.79,11.98,13.64,27.7,1.78,0.39,JetBlue
+Low-cost,NK,719472,705651,25.16,9.78,10.21,25.71,1.72,0.2,Spirit
+Legacy,AA,2898414,2846973,24.98,9.74,13.79,24.3,1.48,0.3,American
+Low-cost,G4,363646,359197,24.21,9.31,12.31,22.8,0.94,0.28,Allegiant
+Low-cost,WN,4249503,4202540,21.27,5.81,5.66,24.22,0.89,0.22,Southwest
+Legacy,UA,2286715,2252217,20.66,7.67,6.48,19.37,1.23,0.28,United
+Legacy,DL,3020373,2983129,17.83,6.25,3.94,17.94,1.0,0.23,Delta

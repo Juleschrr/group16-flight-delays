@@ -1,0 +1,6 @@
+,JetBlue,Legacy,Low-cost,Matched strata,JetBlue flights,JetBlue coverage (%),JetBlue vs legacy (pp),JetBlue vs low-cost (pp)
+All flights (unadjusted),27.79,21.14,22.7,,730284.0,100.0,6.649999999999999,5.09
+JFK only (unadjusted),30.52,20.06,30.54,,112540.0,15.41,10.46,-0.019999999999999574
+Same directional routes,28.6,22.07,28.32,144.0,324636.0,44.45,6.530000000000001,0.28000000000000114
+Same routes and time windows,28.04,21.85,28.7,297.0,247654.0,33.91,6.189999999999998,-0.6600000000000001
+"Same routes, time windows and year/month",27.19,21.28,26.88,2792.0,112326.0,15.38,5.91,0.3100000000000023
