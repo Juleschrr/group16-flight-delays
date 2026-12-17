@@ -1,0 +1,7 @@
+Comparison,Minimum flights,JetBlue,Legacy,Low-cost,Matched strata,JetBlue flights,JetBlue coverage (%),Gap (pp)
+All three groups,1,27.5,21.69,27.66,3688,136243,18.66,
+All three groups,5,27.31,21.47,27.16,3166,123474,16.91,
+All three groups,10,27.19,21.28,26.88,2792,112326,15.38,
+All three groups,20,27.19,21.15,26.62,2175,93147,12.75,
+JetBlue vs Legacy,10,27.82,22.16,,9953,401859,55.03,5.66
+JetBlue vs Low-cost,10,27.45,,26.75,4794,177984,24.37,0.7
