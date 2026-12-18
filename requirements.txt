@@ -3,5 +3,6 @@ pyarrow
 requests
 matplotlib
 scikit-learn
+statsmodels
 timezonefinder
 xgboost

@@ -1,24 +1,62 @@
 # Group 16 – JetBlue flight delays
 
-IEOR E4523 Data Analytics & Machine Learning
+IEOR E4523 Data Analytics & Machine Learning – final project
 
-**Question:** can JetBlue airline identify, a few hours before departure, which of its flights will arrive 15+ min late, so its operations team can act early (standby crew, protect connections, warn passengers)?
+**Question:** can JetBlue spot a late flight before it takes off? One hour before each departure, we predict which JetBlue flights will land 15+ min late, so the operations team can act early (standby crew, protect connections, warn passengers).
+
+**Short answer:** yes. XGBoost gets an AUC of 0.785 on 2025, a year the models never saw. The riskiest 10% of flights are 78% late, vs 26% on average.
+
+## Data
+
+- **Flights:** Bureau of Transportation Statistics (BTS), all US domestic flights 2023-2025 (20.9M flights)
+- **Weather:** hourly observations from the ASOS stations of each airport (FAA / NOAA), downloaded from the Iowa Environmental Mesonet (Iowa State University). 361 airports
+- After cleaning we keep JetBlue only: 730k flights. Train on 2023-2024, test on 2025
 
 ## What's in here
 
-- `data_preparation.ipynb`: where the data comes from, how we cleaned it, and the data we use
-- `src/`: the scripts that built the data
-  - `download.py`: downloads the flights from BTS (2023+2024+2025)
-  - `weather.py`: downloads the hourly weather of each airport
-  - `prepare.py`: cleans the flights, adds the weather and keeps JetBlue
-- `clean_data/jetblue_flights.parquet`: the clean data (all 730k JetBlue flights, 2023-2025, with weather) **Start from this file**
+Read the notebooks in this order:
 
+| File | What it does |
+|---|---|
+| `main_notebook.ipynb` | Our main notebook: the data, the cleaning, the 5 models, their comparison and the business recommendation |
+| `jetblue_eda_ferdi.ipynb` | When and where JetBlue flights are late (time of day, month, airport, route, previous flight) |
+| `eda_weather_jules.ipynb` | How the weather at both airports changes the delay rate |
+| `hyperparameter_tuning_ferdi.ipynb` | Grid search for random forest and XGBoost (train 2023, validate 2024) |
+| `cv_tuning.ipynb` | Second check: time-based cross-validation on 2023-2024 |
+| `airline_benchmarking.ipynb` | JetBlue vs other airlines (legacy and low-cost), delay recovery, feature ablation |
 
-## Start working
+`RESEARCH_LOG.md` tells what we tried along the way: what worked, what failed, and why we changed direction.
+
+Other folders:
+
+- `src/`: the scripts that build the data (`download.py`, `weather.py`, `prepare.py`)
+- `clean_data/jetblue_flights.parquet`: the clean dataset that all notebooks start from
+- `eda_charts/`, `model_charts/`, `benchmark_outputs/`: the charts and tables made by the notebooks
+- `rf_grid_search_results.csv`, `xgb_grid_search_results.csv`: all grid search results
+
+The AutoGluon test (AUC 0.790, kept as an extra check) is on the `victor` branch.
+
+## How to run it
+
+```
+pip install -r requirements.txt
+```
+
+**Quick way (recommended):** the clean data is already in the repo, so you can open any notebook and run it. Everything starts from:
 
 ```python
 import pandas as pd
 df = pd.read_parquet('clean_data/jetblue_flights.parquet')
 ```
 
-The column to predict is `ArrDel15` (1 = arrived +15 min late). All the other columns are known before departure (explained at the end of `data_preparation.ipynb`)
+**Rebuild everything from scratch:** only needed for the first part of `main_notebook.ipynb` (raw data) and for `airline_benchmarking.ipynb` (all airlines). It downloads about 400 MB into `data/` and takes about 1 hour:
+
+```
+python src/download.py --year 2023 2024 2025   # flights, 1 file per month
+python src/weather.py                          # hourly weather of each airport
+python src/prepare.py                          # cleans, adds the weather, keeps JetBlue
+```
+
+We do this once in scripts instead of in the notebooks, so we don't wait an hour every time we rerun a notebook and everyone works on the same data.
+
+The column to predict is `ArrDel15` (1 = landed 15+ min late). All the other columns are known 1 hour before departure (explained in `main_notebook.ipynb`).
