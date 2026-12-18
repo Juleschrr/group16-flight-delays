@@ -88,7 +88,7 @@ Going from schedule-only to our features gave +0.13 AUC. Going from XGBoost to A
 
 ## 11. How we used AI
 
-We discussed our hypotheses with an AI assistant to check what was feasible with our data before coding (for example: which columns would leak future information, whether weather forecasts were available, how to compare airlines fairly). It helped us drop dead ends early. All analysis choices and results were checked and run by us.
+We discussed our hypotheses with an AI assistant to check what was feasible with our data before coding (for example: which columns would leak future information, whether weather forecasts were available, how to compare airlines fairly). It helped us drop dead ends early. 
 
 ## Limits and what we'd do next
 
