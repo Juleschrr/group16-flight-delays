@@ -18,21 +18,22 @@ Read the notebooks in this order:
 
 | File | What it does |
 |---|---|
-| `main_notebook.ipynb` | Our main notebook: the data, the cleaning, the 5 models, their comparison and the business recommendation |
-| `jetblue_eda_ferdi.ipynb` | When and where JetBlue flights are late (time of day, month, airport, route, previous flight) |
-| `eda_weather_jules.ipynb` | How the weather at both airports changes the delay rate |
-| `hyperparameter_tuning_ferdi.ipynb` | Grid search for random forest and XGBoost (train 2023, validate 2024) |
-| `cv_tuning.ipynb` | Second check: time-based cross-validation on 2023-2024 |
-| `airline_benchmarking.ipynb` | JetBlue vs other airlines (legacy and low-cost), delay recovery, feature ablation |
+| `01_eda_jetblue.ipynb` | When and where JetBlue flights are late (time of day, month, airport, route, previous flight) |
+| `02_eda_weather.ipynb` | How the weather at both airports changes the delay rate |
+| `03_models.ipynb` | Our main notebook: the data, the cleaning, the 5 models, their comparison and the business recommendation |
+| `04_hyperparameter_tuning.ipynb` | Grid search for random forest and XGBoost (train 2023, validate 2024) |
+| `05_cv_tuning.ipynb` | Second check: time-based cross-validation on 2023-2024 |
+| `06_airline_benchmark.ipynb` | JetBlue vs other airlines (legacy and low-cost), delay recovery, feature ablation |
 
 `RESEARCH_LOG.md` tells what we tried along the way: what worked, what failed, and why we changed direction.
 
-Other folders:
+Other files and folders:
 
 - `src/`: the scripts that build the data (`download.py`, `weather.py`, `prepare.py`)
 - `clean_data/jetblue_flights.parquet`: the clean dataset that all notebooks start from
 - `eda_charts/`, `model_charts/`, `benchmark_outputs/`: the charts and tables made by the notebooks
 - `rf_grid_search_results.csv`, `xgb_grid_search_results.csv`: all grid search results
+- `Poster.pptx.png`: our project poster
 
 The AutoGluon test (AUC 0.790, kept as an extra check) is on the `victor` branch.
 
@@ -49,7 +50,7 @@ import pandas as pd
 df = pd.read_parquet('clean_data/jetblue_flights.parquet')
 ```
 
-**Rebuild everything from scratch:** only needed for the first part of `main_notebook.ipynb` (raw data) and for `airline_benchmarking.ipynb` (all airlines). It downloads about 400 MB into `data/` and takes about 1 hour:
+**Rebuild everything from scratch:** only needed for the first part of `03_models.ipynb` (raw data) and for `06_airline_benchmark.ipynb` (all airlines). It downloads about 400 MB into `data/` and takes about 1 hour:
 
 ```
 python src/download.py --year 2023 2024 2025   # flights, 1 file per month
@@ -59,4 +60,4 @@ python src/prepare.py                          # cleans, adds the weather, keeps
 
 We do this once in scripts instead of in the notebooks, so we don't wait an hour every time we rerun a notebook and everyone works on the same data.
 
-The column to predict is `ArrDel15` (1 = landed 15+ min late). All the other columns are known 1 hour before departure (explained in `main_notebook.ipynb`).
+The column to predict is `ArrDel15` (1 = landed 15+ min late). All the other columns are known 1 hour before departure (explained in `03_models.ipynb`).

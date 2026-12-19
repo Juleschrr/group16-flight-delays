@@ -33,7 +33,7 @@ Each step: **idea → what we did → result → decision**.
 
 ## 5. Building the features, one at a time
 
-We added groups of features and checked the 2025 AUC each time (XGBoost, `airline_benchmarking.ipynb`, section 9):
+We added groups of features and checked the 2025 AUC each time (XGBoost, `06_airline_benchmark.ipynb`, section 9):
 
 | Features | AUC 2025 | Kept? |
 |---|---|---|
